@@ -1,0 +1,50 @@
+{
+  "name": "servitor-platform",
+  "version": "1.0.0",
+  "description": "API performance and security showcase platform",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:api-management\" \"npm run dev:testing-engine\" \"npm run dev:metrics-collection\"",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "concurrently \"npm run dev:api-management\" \"npm run dev:testing-engine\" \"npm run dev:metrics-collection\"",
+    "dev:api-management": "npm run dev --workspace=backend/api-management",
+    "dev:testing-engine": "npm run dev --workspace=backend/testing-engine",
+    "dev:metrics-collection": "npm run dev --workspace=backend/metrics-collection",
+    "build": "npm run build --workspaces",
+    "build:all": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:all": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write .",
+    "check-types": "./scripts/check-types.sh",
+    "check-types:api": "./scripts/check-types.sh backend/api-management",
+    "check-types:frontend": "./scripts/check-types.sh frontend",
+    "check-types:database": "./scripts/check-types.sh database",
+    "setup-db": "./scripts/setup-db.sh",
+    "setup-db:dev": "./scripts/setup-db.sh development",
+    "setup-db:test": "./scripts/setup-db.sh test",
+    "setup-db:prod": "./scripts/setup-db.sh production",
+    "install:all": "npm install && npm install --workspaces",
+    "clean": "rm -rf node_modules */node_modules */*/node_modules && rm -rf */dist */*/dist",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up",
+    "docker:prod": "docker-compose -f docker-compose.prod.yml up"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

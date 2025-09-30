@@ -1,0 +1,43 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "baseUrl": "../../",
+    "paths": {
+      "@/*": ["./backend/api-management/src/*"],
+      "@/controllers/*": ["./backend/api-management/src/controllers/*"],
+      "@/models/*": ["./backend/api-management/src/models/*"],
+      "@/services/*": ["./backend/api-management/src/services/*"],
+      "@/middleware/*": ["./backend/api-management/src/middleware/*"],
+      "@/utils/*": ["./backend/api-management/src/utils/*"],
+      "@/types/*": ["./backend/api-management/src/types/*"],
+      "@/config/*": ["./backend/api-management/src/config/*"],
+      "@database/*": ["./database/*"],
+      "@shared/*": ["./shared/*"]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "../../database/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
+}

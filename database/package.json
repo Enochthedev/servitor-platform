@@ -1,0 +1,36 @@
+{
+    "name": "@servitor/database",
+    "version": "1.0.0",
+    "description": "Database utilities and migrations for Servitor platform",
+    "main": "utils/connection.js",
+    "scripts": {
+        "build": "tsc",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage",
+        "migrate": "ts-node utils/migrator.ts migrate",
+        "migrate:create": "ts-node utils/migrator.ts create",
+        "migrate:rollback": "ts-node utils/migrator.ts rollback",
+        "migrate:status": "ts-node utils/migrator.ts status",
+        "seed:dev": "ts-node seeds/development.ts",
+        "dev:setup": "npm run migrate && npm run seed:dev"
+    },
+    "dependencies": {
+        "bcrypt": "^5.1.0",
+        "pg": "^8.11.0",
+        "zod": "^4.0.17"
+    },
+    "devDependencies": {
+        "@types/bcrypt": "^5.0.0",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^20.0.0",
+        "@types/pg": "^8.10.0",
+        "jest": "^30.0.5",
+        "ts-jest": "^29.4.1",
+        "ts-node": "^10.9.0",
+        "typescript": "^5.1.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}
